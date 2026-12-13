@@ -2,7 +2,7 @@ name: Keep my Duolingo streak
 
 on:
   schedule:
-    - cron: '0 12 * * *'
+    - cron: '17 */6 * * *' # GitHub delays/drops scheduled runs; several tries a day so one lands
   workflow_dispatch:
     inputs: {}
 
@@ -27,5 +27,5 @@ jobs:
         with:
           token: ${{ github.token }}
           repository: ${{ github.repository }}
-          keep_minimum_runs: 0
-          retain_days: 0
+          keep_minimum_runs: 14
+          retain_days: 7
